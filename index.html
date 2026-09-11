@@ -85,9 +85,17 @@
   <div id="loginGate">
     <div class="box">
       <h2>老师后台登录</h2>
-      <p>请输入老师 Key（由系统在数据库中预设）。</p>
-      <input id="teacherKey" type="text" placeholder="例如 TEACHER-DONNA-2026" autocomplete="off" />
-      <button class="btn" id="teacherLoginBtn">进入后台</button>
+      <p>请使用已映射的教师 Supabase Auth 账户登录。</p>
+      <input id="teacherEmail" type="email" placeholder="教师账户邮箱" autocomplete="username" />
+      <input id="teacherPassword" type="password" placeholder="密码" autocomplete="current-password" />
+      <button class="btn" id="teacherAuthLoginBtn">教师账户登录</button>
+      <div class="msg err hidden" id="teacherAuthErr"></div>
+      <details style="margin-top:16px">
+        <summary class="muted" style="cursor:pointer">旧版老师 Key 登录（过渡）</summary>
+        <p class="muted" style="margin-top:10px">仅用于 Gate 4 前过渡；完成 Auth 联调后应停用。</p>
+        <input id="teacherKey" type="text" placeholder="例如 TEACHER-DONNA-2026" autocomplete="off" />
+        <button class="btn ghost" id="teacherLoginBtn">旧 Key 进入后台</button>
+      </details>
       <div class="msg err hidden" id="teacherErr"></div>
     </div>
   </div>
@@ -95,6 +103,7 @@
   <header>
     <h1>📊 闪卡学习管理后台</h1>
     <div class="who hidden" id="whoBar"></div>
+    <button id="teacherLogoutBtn" class="hidden">退出登录</button>
   </header>
 
   <div class="wrap hidden" id="dash">
